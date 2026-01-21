@@ -1,0 +1,349 @@
+/* ========================================
+   Animaciones de Entrada
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Aplicar animaciones a las figuras */
+.shape-semicircle {
+  animation: fadeInUp 0.8s ease-out 0.1s backwards;
+}
+
+.shape-rectangle-purple {
+  animation: fadeInLeft 0.8s ease-out 0.2s backwards;
+}
+
+.shape-rectangle-black {
+  animation: scaleIn 0.8s ease-out 0.3s backwards;
+}
+
+.shape-capsule {
+  animation: fadeInRight 0.8s ease-out 0.4s backwards;
+}
+
+.login-card {
+  animation: fadeInRight 1s ease-out 0.5s backwards;
+}
+
+/* ========================================
+   Animación de Parpadeo NATURAL
+   Inspirado en animación Pixar/Disney
+   ======================================== */
+
+/* 
+ * PARPADEO NATURAL - Características:
+ * - Cierre PARCIAL (solo 40% cerrado, nunca 100%)
+ * - Timing RÁPIDO (120ms total)
+ * - Movimiento ASIMÉTRICO (más rápido al cerrar, más lento al abrir)
+ * - Easing NATURAL (ease-in-out personalizado)
+ */
+@keyframes naturalBlink {
+  0% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  
+  /* Cierre rápido - 40% del tiempo */
+  40% {
+    transform: scaleY(0.4);  /* Solo cierra 60%, nunca completamente */
+    opacity: 0.95;  /* Mantiene visibilidad */
+  }
+  
+  /* Apertura más lenta - 60% del tiempo */
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.eye.blinking {
+  animation: naturalBlink 0.12s cubic-bezier(0.4, 0.0, 0.2, 1);
+  /* 
+   * cubic-bezier personalizado para movimiento natural:
+   * - Inicio suave
+   * - Cierre rápido
+   * - Apertura gradual
+   */
+}
+
+/* ========================================
+   Animación de Pulso (Hover)
+   ======================================== */
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.shape:active {
+  animation: pulse 0.3s ease-in-out;
+}
+
+/* ========================================
+   Animación de Flotación Sutil
+   ======================================== */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.shape-capsule {
+  animation: fadeInRight 0.8s ease-out 0.4s backwards, 
+             float 4s ease-in-out 1s infinite;
+}
+
+/* ========================================
+   Micro-interacciones de Formulario
+   ======================================== */
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.form-group.error input {
+  border-color: #EF4444;
+  animation: shake 0.3s ease-in-out;
+}
+
+/* ========================================
+   Animación de Carga de Botón
+   ======================================== */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-login.loading::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 8px;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ========================================
+   Transiciones Suaves para Pupilas
+   ======================================== */
+
+.pupil {
+  transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Transición más suave cuando el mouse se detiene */
+.pupil.smooth {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ========================================
+   Efectos de Brillo (Glow)
+   ======================================== */
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(107, 76, 230, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(107, 76, 230, 0.5);
+  }
+}
+
+.shape:hover {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ========================================
+   Animación de Aparición de Ojos
+   ======================================== */
+
+@keyframes eyeAppear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.eye {
+  animation: eyeAppear 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) backwards;
+}
+
+.eye-left {
+  animation-delay: 0.6s;
+}
+
+.eye-right {
+  animation-delay: 0.7s;
+}
+
+/* ========================================
+   Hover en Inputs
+   ======================================== */
+
+.form-group input {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-group input:hover:not(:focus) {
+  border-color: #D1D5DB;
+}
+
+/* ========================================
+   Animación de Éxito
+   ======================================== */
+
+@keyframes successPulse {
+  0% {
+    transform: scale(1);
+    background: #10B981;
+  }
+  50% {
+    transform: scale(1.05);
+    background: #059669;
+  }
+  100% {
+    transform: scale(1);
+    background: #10B981;
+  }
+}
+
+.btn-login.success {
+  animation: successPulse 0.6s ease-in-out;
+}
+
+/* ========================================
+   Animación de Emoción (Temblor)
+   ======================================== */
+
+/* ========================================
+   Animación de Emoción (Efecto Gelatina/Fluido)
+   ======================================== */
+
+@keyframes excitedJelly {
+  0% {
+    transform: scale(1, 1) translate(0, 0);
+    border-radius: 420px 420px 0 0;
+  }
+  25% {
+    transform: scale(1.05, 0.95) translate(0, 5px);
+    border-radius: 450px 390px 0 0;
+  }
+  50% {
+    transform: scale(0.95, 1.05) translate(0, -5px);
+    border-radius: 390px 450px 0 0;
+  }
+  75% {
+    transform: scale(1.02, 0.98) translate(0, 2px);
+    border-radius: 430px 410px 0 0;
+  }
+  100% {
+    transform: scale(1, 1) translate(0, 0);
+    border-radius: 420px 420px 0 0;
+  }
+}
+
+.shape.excited {
+  animation: excitedJelly 0.5s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+  filter: brightness(1.1);
+  transform-origin: bottom center;
+}
+
+/* ========================================
+   Animación de Chisme Fluida (Derecha)
+   ======================================== */
+
+@keyframes gossipFluidRight {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+    border-radius: 75px 75px 0 0;
+  }
+  25% {
+    transform: translate(8px, -5px) scale(1.1, 0.9) rotate(2deg);
+    border-radius: 60px 90px 0 0; /* Morph top */
+  }
+  50% {
+    transform: translate(15px, 0) scale(0.95, 1.05) rotate(5deg); /* Leans right */
+    border-radius: 40px 100px 0 0; /* Stretch right side */
+  }
+  75% {
+    transform: translate(10px, -2px) scale(1.05, 0.95) rotate(3deg);
+    border-radius: 65px 85px 0 0;
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+    border-radius: 75px 75px 0 0;
+  }
+}
+
+.shape.gossiping {
+  animation: gossipFluidRight 1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: bottom center;
+  z-index: 20;
+}

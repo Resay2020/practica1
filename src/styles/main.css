@@ -1,0 +1,755 @@
+/* ========================================
+   Variables CSS - Sistema de Diseño
+   ======================================== */
+:root {
+  /* Colores principales */
+  --color-orange: #ff8c42;
+  --color-purple: #6b4ce6;
+  --color-black: #2d2d2d;
+  --color-yellow: #ffd93d;
+  --color-bg: #f5f5f5;
+  --color-white: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-light: #6b7280;
+
+  /* Tamaños de ojos */
+  --eye-size: 40px;
+  --pupil-size: 18px;
+  --pupil-max-distance: 10px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+
+  /* Transiciones */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ========================================
+   Reset y Estilos Base
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  color: var(--color-text);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ========================================
+   Contenedor de Figuras Geométricas
+   ======================================== */
+.shapes-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ========================================
+   Figuras Geométricas Base
+   ======================================== */
+.shape {
+  position: absolute;
+  display: flex;
+  align-items: flex-start; /* CAMBIO: de center a flex-start (ojos arriba) */
+  justify-content: center;
+  transition: transform var(--transition-normal);
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.shape:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* ========================================
+   DIMENSIONES DE LAS FIGURAS
+   CAMBIOS APLICADOS: Figuras más grandes y mejor posicionadas
+   ======================================== */
+
+/* Semicírculo Naranja (Base) - SIEMPRE AL FRENTE */
+.shape-semicircle {
+  /* POSICIÓN - Subido 8% más */
+  bottom: 28%;
+  left: 9%;
+  
+  /* DIMENSIONES - 10% más grande */
+  width: 410px;
+  height: 210px;
+  
+  /* ESTILOS */
+  background: #d4850e;
+  border-radius: 420px 420px 0 0;
+  box-shadow: var(--shadow-lg);
+  z-index: 10;
+  
+  /* OJOS ARRIBA - Ajuste específico para semicírculo */
+  padding-top: 25px; /* Espacio para ojos en la parte superior curva */
+}
+
+.shape-semicircle .eyes {
+  margin-top: 0; /* Reset ya que usamos padding-top en el contenedor */
+  margin-bottom: 0;
+}
+
+/* Rectángulo Morado Vertical (El más alto) - EN SEGUNDO PLANO */
+.shape-rectangle-purple {
+  /* POSICIÓN - Subido y compactado */
+  bottom: 28%;
+  left: 22%;
+  
+  /* DIMENSIONES - 12.5% más alto */
+  width: 180px;
+  height: 499px;
+  
+  /* ESTILOS */
+  background: var(--color-purple);
+  border-radius: 15px;
+  box-shadow: var(--shadow-lg);
+  z-index: 2;
+  
+  /* OJOS ARRIBA */
+  padding-top: 30px; /* Espacio consistente para ojos */
+}
+
+.shape-rectangle-purple .eyes {
+  margin-top: 0; /* Reset - ahora controlado por padding-top */
+}
+
+/* Rectángulo Negro (Centro - Segundo más alto) */
+.shape-rectangle-black {
+  /* POSICIÓN - Subido y reposicionado */
+  bottom: 28%;
+  left: 26%;
+  
+  /* DIMENSIONES - 11% más alto */
+  width: 150px;
+  height: 370px;
+  
+  /* ESTILOS */
+  background: var(--color-black);
+  border-radius: 15px;
+  box-shadow: var(--shadow-lg);
+  z-index: 6;
+  
+  /* OJOS ARRIBA */
+  padding-top: 30px;
+}
+
+.shape-rectangle-black .eyes {
+  margin-top: 0; /* Reset - ahora controlado por padding-top */
+}
+
+/* Rectángulo Amarillo (Derecha) - Solo border-radius arriba */
+.shape-capsule {
+  /* POSICIÓN - Subido y más compacto */
+  bottom: 28%;
+  left: 32%;
+  
+  /* DIMENSIONES - 7% más ancho, 15% más alto */
+  width: 150px;
+  height: 260px;
+  
+  /* ESTILOS */
+  background: var(--color-yellow);
+  border-radius: 75px 75px 0 0;
+  box-shadow: var(--shadow-lg);
+  z-index: 7;
+  
+  /* OJOS ARRIBA - Menos padding porque la curva ya ocupa espacio */
+  padding-top: 25px;
+}
+
+.shape-capsule .eyes {
+  margin-top: 0; /* Reset - ahora controlado por padding-top */
+}
+
+/* ========================================
+   Ojos y Pupilas
+   ======================================== */
+.eyes {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye {
+  position: relative;
+  width: var(--eye-size);
+  height: var(--eye-size);
+  background: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+
+.pupil {
+  width: var(--pupil-size);
+  height: var(--pupil-size);
+  background: radial-gradient(circle at 30% 30%, #1a1a1a, #000000);
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+}
+
+/* ========================================
+   Boca (Solo para el rectángulo morado)
+   ======================================== */
+.mouth {
+  position: absolute;
+  top: 90px; /* Cambiado de bottom a top para evitar que se rompa al cambiar el alto */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 6px;
+  background: var(--color-black);
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  opacity: 0.8;
+  z-index: 100; /* Z-index muy alto para estar encima de otras figuras */
+  pointer-events: none; /* No interferir con interacciones */
+}
+
+/* Expresión semi-seria (normal) - ligeramente hacia abajo */
+.shape-rectangle-purple .mouth {
+  border-radius: 0 0 25px 25px;
+  height: 8px;
+}
+
+/* Expresión sorprendida - boca en "O" */
+.shape-rectangle-purple.surprised .mouth {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-text);
+  opacity: 1;
+}
+
+/* Estado neutral - cuando no hay interacción */
+.shape-rectangle-purple.neutral .mouth {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+
+/* ========================================
+   Formulario de Login
+   ======================================== */
+.login-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: var(--color-white);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 48px 40px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.plus-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--color-black);
+  color: var(--color-white);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 300;
+  margin: 0 auto 24px;
+}
+
+.login-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.login-header p {
+  font-size: 14px;
+  color: var(--color-text-light);
+}
+
+/* ========================================
+   Formulario
+   ======================================== */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+  background: var(--color-white);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px rgba(107, 76, 230, 0.1);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-light);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-fast);
+}
+
+.toggle-password:hover {
+  color: var(--color-text);
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: var(--color-purple);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.forgot-password:hover {
+  color: #5a3dd4;
+}
+
+/* ========================================
+   Botones
+   ======================================== */
+.btn-login,
+.btn-google {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-login {
+  background: var(--color-black);
+  color: var(--color-white);
+  border: none;
+  margin-top: 8px;
+}
+
+.btn-login:hover {
+  background: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+.btn-google {
+  background: var(--color-white);
+  color: var(--color-text);
+  border: 1px solid #e5e7eb;
+}
+
+.btn-google:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.signup-link {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-light);
+  margin-top: 8px;
+}
+
+.signup-link a {
+  color: var(--color-purple);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.signup-link a:hover {
+  color: #5a3dd4;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 1024px) {
+  .login-container {
+    width: 60%;
+  }
+
+  /* Ajustes proporcionales para tablet */
+  .shape-semicircle {
+    width: 300px;
+    height: 150px;
+    bottom: 25%;
+    left: 15%;
+    padding-top: 20px; /* Ajuste proporcional */
+  }
+
+  .shape-rectangle-purple {
+    width: 130px;
+    height: 280px;
+    bottom: 25%;
+    left: 18%;
+    padding-top: 25px;
+  }
+
+  .shape-rectangle-black {
+    width: 150px;
+    height: 230px;
+    bottom: 25%;
+    left: 22%;
+    padding-top: 20px;
+  }
+
+  .shape-capsule {
+    width: 110px;
+    height: 220px;
+    bottom: 25%;
+    left: 28%;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+
+  .shapes-container {
+    position: relative;
+    height: 50vh;
+  }
+
+  .login-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 50vh;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+  }
+
+  /* Ajustes para móvil - más compacto */
+  .shape {
+    transform: scale(0.7);
+    bottom: 20% !important;
+    padding-top: 15px !important; /* Padding reducido para móvil */
+  }
+
+  .shape-semicircle {
+    left: 10%;
+  }
+
+  .shape-rectangle-purple {
+    left: 15%;
+  }
+
+  .shape-rectangle-black {
+    left: 20%;
+  }
+
+  .shape-capsule {
+    left: 25%;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ajuste extra para pantallas muy pequeñas */
+  .shape {
+    transform: scale(0.6);
+    bottom: 15% !important;
+    padding-top: 12px !important;
+  }
+  
+  .shape-semicircle {
+    left: 5%;
+  }
+  
+  .shape-rectangle-purple {
+    left: 12%;
+  }
+  
+  .shape-rectangle-black {
+    left: 18%;
+  }
+  
+  .shape-capsule {
+    left: 22%;
+  }
+  
+  /* Ojos más pequeños en móvil */
+  .eye {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .pupil {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .eyes {
+    gap: 15px;
+  }
+}
+
+/* ========================================
+   Semicircle Happy Mouth & Eyes (Kawaii Style)
+   ======================================== */
+
+/* Eyes as small black dots */
+.shape-semicircle .eye {
+  background: transparent;
+  box-shadow: none;
+  width: 20px; /* Smaller container */
+  height: 20px;
+  overflow: visible; /* Allow pupil movement */
+}
+
+.shape-semicircle .pupil {
+  width: 14px;
+  height: 14px;
+  background: #1a1a1a;
+  box-shadow: none;
+}
+
+/* Position eyes lower */
+.shape-semicircle .eyes {
+  margin-top: 60px; /* Moved down significantly */
+  gap: 40px; /* Wider apart for kawaii look */
+}
+
+/* Mouth Position - Adjusted closer to eyes */
+.shape-semicircle .mouth {
+  position: absolute;
+  top: 125px; /* Closer to eyes (was 140px) */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px; /* Slightly bigger (was 40px) */
+  height: 25px; /* Slightly bigger (was 20px) */
+  background: #2d2d2d; /* Filled dark mouth */
+  border-radius: 0 0 25px 25px; /* Scaled radius */
+  box-sizing: border-box;
+  opacity: 0.8;
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  border: none; /* Remove outline */
+}
+
+/* Optional: Slight smile adjustment on hover */
+.shape-semicircle:hover .mouth {
+  height: 35px;
+  width: 65px;
+}
+
+/* Fuller/Open smile when excited (interacting with email) */
+.shape-semicircle.excited .mouth {
+  height: 50px;
+  width: 75px;
+  background: #2d2d2d; /* Open mouth (filled) */
+  border-width: 0;
+  border-radius: 10px 10px 60px 60px; /* Deep open smile */
+  transform: translateX(-50%) translateY(-5px); /* Slightly move up to open upwards */
+}
+
+/* ========================================
+   Capsule Profile Design (Yellow)
+   ======================================== */
+.shape-capsule .eyes {
+  flex-direction: column; /* Stack eyes if needed, but we hide one */
+  padding-top: 10px; /* Higher (was 19px) */
+  padding-left: 3px; /* Even more to the left (was 8px) */
+  align-items: flex-start;
+  margin-top: 0;
+  gap: 0;
+}
+
+/* Single Eye (Left) - Small Container for Tracking */
+.shape-capsule .eye-left {
+  width: 30px; /* Container logic: slightly larger to allow movement range */
+  height: 30px;
+  background: transparent; /* Container is invisible */
+  border-radius: 50%;
+  box-shadow: none;
+  overflow: visible; /* Allow pupil to move outside/around center */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The Pupil IS the Black Dot */
+.shape-capsule .eye-left .pupil {
+  display: block; /* Restore visibility */
+  width: 14px; /* The visible dot size */
+  height: 14px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  position: relative; /* Relative to container center */
+  /* Remove absolute centering if JS handles transform, but usually JS adds translate. 
+     We need it centered initially. flex on parent handles this. */
+}
+
+/* Hide Right Eye */
+.shape-capsule .eye-right {
+  display: none;
+}
+
+/* Mouth - Profile Line */
+.shape-capsule .mouth {
+  position: absolute;
+  top: 75px; /* Lowered a tiny bit (was 70px) */
+  left: 60px; /* Starts inside */
+  width: 110px; /* Long enough to stick out (60+110=170 > 150 width) */
+  height: 6px; /* Thicker line */
+  background: #1a1a1a;
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  opacity: 1;
+  z-index: 10;
+  transform-origin: left center; /* Pivot from insde */
+}
+
+/* ========================================
+   Facing Left State (Dynamic Turn)
+   ======================================== */
+
+/* Eye moves to the RIGHT side */
+.shape-capsule.facing-left .eyes {
+  align-items: flex-end; /* Move eye to right */
+  padding-left: 0;
+  padding-right: 3px; /* Mirror padding */
+}
+
+/* Mouth moves to RIGHT side and protrudes LEFT */
+.shape-capsule.facing-left .mouth {
+  left: auto; /* Unset left */
+  right: 60px; /* Start from right inside */
+  transform-origin: right center; /* Pivot from right */
+  /* We don't need to change width, just direction logic via positioning */
+  /* To stick out left: make it protrude negative right? 
+     Or simpler: just Rotate 180? No, just position it. */
+   transform: translateX(-50px) !important; /* Force push left? No, JS controls translate. */
+   /* Better strategy for mouth: 
+      Default: left: 60px.
+      Left Face: right: 60px.
+      Visual: [   Mouth----> ]
+      Left:   [ <----Mouth   ]
+   */
+}
+
+/* ========================================
+   Looking Up State
+   ======================================== */
+.shape-capsule.looking-up .eyes {
+  padding-top: 0px; /* Shift Eye Up to the edge */
+}
+
+.shape-capsule.looking-up .mouth {
+  top: 65px; /* Shift Mouth Up (was 75px) */
+  /* transform: rotate(-15deg);  <- Can't use this easily if JS overrides transform */
+}
+
+/* Looking Up + Facing Left adjustment if needed */
+/* .shape-capsule.looking-up.facing-left .mouth { ... } */
+
+/* Gossip State - Mouth protrudes RIGHT */
+.shape-capsule.gossiping .mouth {
+  left: 105px; /* Protrudes out of the shape to the right (Width is 150px, so 105+55 = 160px > 150px) */
+  width: 55px; /* Even longer when gossiping */
+  transform: rotate(5deg);
+}

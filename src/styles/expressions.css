@@ -1,0 +1,71 @@
+/* ========================================
+   Animaciones para Expresiones Faciales
+   ======================================== */
+
+/* Animación para transición de expresión sorprendida */
+@keyframes mouthSurprised {
+  0% {
+    width: 50px;
+    height: 8px;
+    border-radius: 0 0 25px 25px;
+  }
+  50% {
+    width: 35px;
+    height: 20px;
+  }
+  100% {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+}
+
+/* Animación para ojos mirándose (morado mira al negro) */
+@keyframes lookAtBlack {
+  from {
+    transform: translate(0px, 0px);
+  }
+  to {
+    transform: translate(8px, 0px); /* Mira a la derecha hacia el negro */
+  }
+}
+
+/* Animación para ojos mirándose (negro mira al morado) */
+@keyframes lookAtPurple {
+  from {
+    transform: translate(0px, 0px);
+  }
+  to {
+    transform: translate(-8px, 0px); /* Mira a la izquierda hacia el morado */
+  }
+}
+
+/* Clases para controlar las miradas mutuas */
+.shape-rectangle-purple.looking-at-black .pupil {
+  animation: lookAtBlack 0.5s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+.shape-rectangle-black.looking-at-purple .pupil {
+  animation: lookAtPurple 0.5s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+/* Resetear posición de pupilas cuando termina la interacción */
+.shape .pupil.reset {
+  animation: none;
+  transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+  transform: translate(0px, 0px);
+}
+
+/* Efecto de parpadeo rápido cuando están sorprendidos */
+@keyframes surprisedBlink {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.3);
+  }
+}
+
+.shape-rectangle-purple.surprised .eye {
+  animation: surprisedBlink 0.15s ease-in-out;
+}
